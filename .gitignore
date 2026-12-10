@@ -22,3 +22,5 @@ data/processed/
 
 # Office temp files
 ~$*
+.ruff_cache/
+.venv/
