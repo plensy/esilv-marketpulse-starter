@@ -35,3 +35,9 @@ def test_index_by_date_cas_nominal():
     prices = make_prices([10, 11])
     result = index_by_date(prices)
     assert result["2026-01-02"]["close"] == 11
+
+
+def test_calculate_average_close():
+    from analytics import calculate_average_close
+
+    assert calculate_average_close(make_prices([10, 20, 30])) == pytest.approx(20.0)
