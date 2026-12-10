@@ -1,3 +1,111 @@
+
+# MarketPulse - Group LMB
+
+## Team members
+
+- Baptiste Jouve
+- Maxandre Guillin
+- Louis Hohwald
+
+## Project overview
+
+MarketPulse is a financial market analytics application
+developed as part of the ESILV Python, Git and Linux course.
+
+The application compares a financial instrument with its
+benchmark using period returns, relative performance and
+base-100 normalization.
+
+## Final market configuration
+
+| Parameter | Value |
+|---|---|
+| Instrument | AAPL - Apple Inc. |
+| Benchmark | SP500 - S&P 500 |
+| Lookback | 1 month |
+| Interval | Daily |
+| Provider | Bloomberg stage |
+| Access mode | APPROVED_SAMPLE |
+
+The final application uses the instructor-provided
+Bloomberg sample. Live Bloomberg connectivity has not
+been demonstrated.
+
+## Installation
+
+Requirements: Python 3, Git and pip.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/baptistejouve-gif/esilv-marketpulse-g07-LMB.git
+cd esilv-marketpulse-g07-LMB
+```
+
+Create and activate a virtual environment on Linux or WSL:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Run the application
+
+Terminal version:
+
+```bash
+python src/main.py
+```
+
+Dashboard version:
+
+```bash
+python src/dashboard.py
+```
+
+Open http://127.0.0.1:8050/ in your browser.
+
+Press Ctrl+C in the terminal to stop the dashboard.
+
+## Application architecture
+
+- providers/: data acquisition and normalization.
+- analytics.py: shared financial calculations.
+- main.py: application snapshot and terminal output.
+- dashboard.py: graphical presentation using Dash.
+
+Both the terminal and dashboard consume the shared
+build_market_snapshot() function.
+
+## Evidence and submissions
+
+Individual TD submissions are available in:
+
+- rendu/Baptiste/
+- rendu/Maxandre/
+- rendu/Louis/
+
+Official checkpoint evidence is stored under evidence/
+according to the course requirements.
+
+## Environment limitations
+
+The final APPROVED_SAMPLE mode uses local teaching data.
+No Bloomberg subscription or credentials are required.
+
+Yahoo Finance retrieval requires internet access.
+Sample data must not be interpreted as certified live
+Bloomberg market data.
+
+---
+
+## Original course documentation
 # ESILV MarketPulse
 
 <p align="center">
@@ -475,3 +583,43 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## Team Release & Execution Guide (TD12)
+
+- **Application:** MarketPulse - Multi-Source Financial Market Data Comparison
+- **Instrument:** AAPL (Apple Inc.)
+- **Benchmark:** SP500 (S&P 500)
+- **Lookback / Interval:** 1 month / Daily
+- **Final Authorized Provider & Mode:** Bloomberg stage - APPROVED_SAMPLE (using data/sample/bloomberg_reference_sample.json; not live Bloomberg connectivity)
+- **Environment Constraint:** Runs offline/locally via the instructor-approved Bloomberg sample fixture without external credentials.
+
+### Installation & Run Commands
+
+- Install dependencies: `python -m pip install -r requirements.txt`
+- Run terminal summary: `python src/main.py`
+- Run Dash dashboard: `python src/dashboard.py` (open http://127.0.0.1:8050/)
+
+### Evidence & Reports
+
+- **Checkpoint C Evidence:** evidence/checkpoint-c/<github-username>/
+- **TD Reports:** rendu/
+
+## Continuous Integration and Automatic Versioning
+
+The CI pipeline runs Ruff linting and formatting checks,
+followed by Pytest unit tests.
+
+The main branch is protected and requires successful CI checks.
+
+Automatic versioning follows Semantic Versioning:
+- feat: MINOR increment
+- fix: PATCH increment
+- Breaking change: MAJOR increment
+- docs, test, ci and chore: no new version
+
+Tags are automatically created by GitHub Actions after
+successful CI execution on main.
+
+## CI & Automated Releases
+
+Pull requests run `ruff` and `pytest` via `ci.yml`; merges on `main` run `release.yml` and bump SemVer tags on `feat:` or `fix:` commits.
