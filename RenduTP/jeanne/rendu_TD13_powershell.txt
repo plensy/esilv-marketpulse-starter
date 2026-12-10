@@ -1,0 +1,79 @@
+﻿**********************
+Début de la transcription Windows PowerShell
+Heure de début : 20261210120927
+Nom d'utilisateur : HP_ESPINOS15\guyma
+Utilisateur runAs :  HP_ESPINOS15\guyma
+Nom de la configuration : 
+Ordinateur : HP_ESPINOS15 (Microsoft Windows NT 10.0.26300.0)
+Application hôte : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ID de processus : 21316
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcription démarrée, le fichier de sortie est C:\Users\guyma\Downloads\rendu_TD13_powershell.txt
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> dir .github\workflows
+
+
+    Répertoire:
+    C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders\.github\workflows
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        10/12/2026     12:05            707 ci.yml
+-a----        10/12/2026     12:05           1118 release.yml
+
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> dir tests
+
+
+    Répertoire : C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders\tests
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        10/12/2026     12:05           1649 test_analytics.py
+-a----        10/12/2026     12:05            288 test_bloomberg_provider.p
+                                                  y
+-a----        10/12/2026     12:05            277 test_main.py
+
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> dir scripts
+
+
+    Répertoire:
+    C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders\scripts
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        10/12/2026     12:05           1846 next_version.sh
+
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> git tag -l
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> python -m pip install -r requirements.txt
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> python -m ruff check .
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> python -m ruff format --check .
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> python -m pytest -q
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> & "C:\Program Files\Git\bin\bash.exe" scripts/next_version.sh
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> & "C:\Program Files\Git\bin\bash.exe" -c "source scripts/next_version.sh; next_version v1.4.2 minor"
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> & "C:\Program Files\Git\bin\bash.exe" -c "source scripts/next_version.sh; echo -e 'fix: typo\nfeat: chart' | bump_type"
+
+PS C:\Users\guyma\labs\esilv-marketpulse-g07-Tryharders> Stop-Transcript
+**********************
+Fin de la transcription Windows PowerShell
+Heure de fin : 20261210121915
+**********************
