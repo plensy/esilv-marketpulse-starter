@@ -15,7 +15,8 @@ from src.providers.yahoo_provider import fetch_yahoo_prices
 from src.providers.bloomberg_provider import fetch_bloomberg_prices, provider_label
 
 
-DATA_DIR = Path("data/sample")
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "sample"
 
 PROVIDER = "bloomberg"  # "bloomberg", "yahoo" or "csv"
 LOOKBACK = "1mo"
