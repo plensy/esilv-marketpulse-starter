@@ -19,3 +19,10 @@ venv/
 # Generated data
 data/raw/
 data/processed/
+
+# Office temp files
+~$*
+.ruff_cache/
+.venv/
+__pycache__/
+.pytest_cache/
