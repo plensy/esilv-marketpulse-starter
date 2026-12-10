@@ -41,3 +41,9 @@ def test_calculate_average_close():
     from analytics import calculate_average_close
 
     assert calculate_average_close(make_prices([10, 20, 30])) == pytest.approx(20.0)
+
+
+def test_calculate_average_close_liste_vide():
+    from analytics import calculate_average_close
+
+    assert calculate_average_close([]) == 0.0
