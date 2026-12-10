@@ -12,6 +12,8 @@ BLOOMBERG_IDENTIFIERS = {
     "SP500": "SPX Index",
 }
 
+ACCESS_MODE = "APPROVED_SAMPLE"
+
 SAMPLE_PATH = (
     Path(__file__).resolve().parent.parent.parent
     / "data" / "sample" / "bloomberg_reference_sample.json"
@@ -51,3 +53,10 @@ def normalize_bloomberg_history(raw_series, canonical_ticker):
 def fetch_bloomberg_prices(canonical_ticker):
     raw_series = fetch_raw_bloomberg_history(canonical_ticker)
     return normalize_bloomberg_history(raw_series, canonical_ticker)
+
+
+
+def provider_label():
+    if ACCESS_MODE == "LIVE":
+        return "Bloomberg - LIVE"
+    return "Bloomberg stage - APPROVED_SAMPLE"

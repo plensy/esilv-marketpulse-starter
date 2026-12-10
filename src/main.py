@@ -12,7 +12,7 @@ from src.analytics import (
     calculate_relative_performance,
 )
 from src.providers.yahoo_provider import fetch_yahoo_prices
-from src.providers.bloomberg_provider import fetch_bloomberg_prices
+from src.providers.bloomberg_provider import fetch_bloomberg_prices, provider_label
 
 
 DATA_DIR = Path("data/sample")
@@ -25,9 +25,9 @@ LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
 
 PROVIDER_LABELS = {
-    "bloomberg": "Bloomberg stage",
-    "yahoo": "Yahoo Finance",
-    "csv": "CSV",
+    "bloomberg": provider_label(),
+    "yahoo": "Yahoo Finance via yfinance",
+    "csv": "Local CSV sample",
 }
 PROVIDER_LABEL = PROVIDER_LABELS[PROVIDER]
 
@@ -96,7 +96,6 @@ def build_market_snapshot():
 
     return {
         "provider": PROVIDER_LABEL,
-        "access_mode": ACCESS_MODE,
         "lookback": LOOKBACK_LABEL,
         "interval": INTERVAL_LABEL,
         "instrument": instrument,
@@ -149,7 +148,6 @@ def main():
     print(f"Period: {snapshot['lookback']}")
     print(f"Interval: {snapshot['interval']}")
     print(f"Provider: {snapshot['provider']}")
-    print(f"Access mode: {snapshot['access_mode']}")
     print()
 
     aligned_instrument = snapshot["aligned_instrument"]
