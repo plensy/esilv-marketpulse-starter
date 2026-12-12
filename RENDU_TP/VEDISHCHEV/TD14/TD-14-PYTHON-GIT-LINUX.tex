@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\input{../marketpulse-report.tex}
+\begin{document}
+\labheader{TD14}{Teaching Readiness Dry Run}
+
+The dry run follows the nine R6 milestones in the teaching readiness plan. It uses the instructor starter at \cmd{93c0caf}, the integrated team main at \cmd{f526c15}, and the separately identified dashboard follow-up at \cmd{b76aea4}. The validation took place on macOS with Python 3.12 and new virtual environments.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Classification & How it is used \\
+\midrule
+\textbf{EXECUTED} & A command, application or controlled scenario ran during this dry run.\\
+\textbf{INSPECTED} & The repository, artifact or GitHub record was checked directly.\\
+\textbf{EXTERNAL VERIFY} & A classroom platform, live service or instructor decision is needed.\\
+\textbf{NOT TESTED} & The specific scenario was outside the runs recorded here.\\
+\bottomrule
+\end{tabularx}
+
+\parttitle{R6.1 \enspace Starter runtime baseline}
+\textbf{EXECUTED.} The starter compiled and ran through the canonical terminal entry point. The output shows AAPL and SP500, the one-month daily window, and 21 observations per series.
+
+\capture[.37\textheight]{01_starter}{Exact starter revision, interpreter, Git version and terminal output.}
+
+\newpage
+\parttitle{R6.2 \enspace Clean-clone bootstrap portability}
+\textbf{EXECUTED.} A fresh HTTPS clone and Python environment worked with the starter requirements and the committed sample. Git ignored the local environment and \cmd{.env}. \textbf{EXTERNAL VERIFY.} The same setup on the classroom WSL image and from a separate student account remains to be demonstrated.
+
+\capture[.27\textheight]{02_bootstrap}{Clean starter checkout, sample files, dependency check and ignored files.}
+
+\parttitle{R6.3 \enspace Wave 1, Linux and local data}
+\textbf{EXECUTED.} Shell inspection, CSV counts and JSON identifiers agreed with the output. The starter can deliver TD01 and TD02 with the committed files and the Python standard library.
+
+\capture[.27\textheight]{03_foundations}{CSV header and rows, counts for both series, and canonical JSON identifiers.}
+
+\newpage
+\parttitle{R6.4 \enspace Wave 2, Git and collaboration}
+\textbf{EXECUTED.} A disposable local repository was used to stage a change, commit it on a feature branch and merge it. \textbf{INSPECTED.} Two merged PRs demonstrate the remote team trail. Submitted peer reviews were absent on these sampled PRs.
+
+\capture[.27\textheight]{04_git}{Local merge drill and actual team pull requests for analytics and the provider boundary.}
+
+\parttitle{R6.5 \enspace Wave 3, comparison and Yahoo Finance}
+\textbf{EXECUTED.} Six unit tests passed. Yahoo Finance returned the one-month daily series for AAPL and the S\&P 500. The observed returns depend on the date of the request.
+
+\capture[.30\textheight]{05_data}{Local analytical tests and a separate successful Yahoo Finance run.}
+
+\newpage
+\parttitle{R6.6 \enspace Wave 4, Bloomberg, Dash and release}
+\textbf{EXECUTED.} The approved Bloomberg sample matched the expected canonical rows. A fresh clone reached HTTP 200 on the real Dash server. The parity check confirmed the same 21 dates and returns in the two presentations. \textbf{EXTERNAL VERIFY.} Bloomberg LIVE requires the approved environment.
+
+\capture[.36\textheight]{06_integration}{The fixed sample, HTTP 200 and aligned endpoints for the two base-100 traces.}
+
+\parttitle{R6.7 \enspace Checkpoints and individual evidence}
+\textbf{INSPECTED.} Checkpoint C contains the four prescribed captures and an individual README. The PR used in the capture is attributed to the student account. Checkpoints A and B have no corresponding packages tracked on the inspected team main snapshot, so their completeness is \textbf{NOT TESTED}.
+
+\capture[.26\textheight]{07_checkpoint}{Existing evidence on main, the new Checkpoint C folder and the merged PR identity.}
+
+\newpage
+\parttitle{R6.8 \enspace Instructor contingency and provider fallback}
+\textbf{EXECUTED.} A merge conflict in a disposable repository was resolved and committed. In a separate process, outbound socket connections were blocked while the Bloomberg approved sample was loaded and validated. Package-index outages and student account recovery were \textbf{NOT TESTED}.
+
+\capture[.29\textheight]{08_recovery}{The controlled conflict, resolution and approved-sample fallback.}
+
+\parttitle{R6.9 \enspace Teaching baseline candidate}
+\textbf{EXECUTED.} The dashboard follow-up candidate was tested from a clean checkout. Ruff checks, formatting verification and all six tests passed. The team main and starter revisions above identify the separately tested baselines. \textbf{EXTERNAL VERIFY.} A classroom WSL run, Bloomberg LIVE access and the instructor's baseline sign-off remain open. The follow-up also awaits peer review.
+
+\capture[.28\textheight]{09_baseline}{Clean candidate revision and local release gate.}
+
+{\small\href{\starter/blob/main/labs/14_TEACHING_READINESS_AND_DRY_RUN_PLAN.md}{R6 teaching readiness and dry-run plan}
+\quad\href{\repo/pull/25}{Dashboard follow-up}}
+\end{document}

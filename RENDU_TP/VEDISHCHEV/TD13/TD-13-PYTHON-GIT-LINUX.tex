@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\input{../marketpulse-report.tex}
+\begin{document}
+\labheader{TD13}{CI and Automatic SemVer}
+
+The pipeline uses two GitHub Actions workflows. \cmd{ci.yml} runs Ruff and then pytest. \cmd{release.yml} calls that workflow after a push to \cmd{main}, calculates the version and publishes an annotated tag when a qualifying commit is present.
+
+\parttitle{1. Configure lint and verify a red-to-green run}
+Ruff checks the configured error, import, bug and upgrade rules. \cmd{ruff format --check .} reports formatting drift with a failing exit status and leaves the checkout unchanged. A plain format command would rewrite files during the job, so passing would no longer show that the committed code was formatted.
+
+\capture[.22\textheight]{01_local_lint}{Python 3.12 Ruff configuration and local checks.}
+\capture[.22\textheight]{02_lint_failure}{The historical Actions run fails with F401 for an unused \cmd{os} import.}
+\capture[.16\textheight]{03_lint_restored}{Removing the unused import and fixing formatting restores the green lint check in PR \#15.}
+
+\newpage
+\parttitle{2. Run tests after lint and verify a failing calculation}
+The \cmd{test} job needs the \cmd{lint} job. The six collected tests cover nominal relative performance, a known period return, empty alignment, one-row base 100, a nominal mean and the empty mean. The exercise permits a second boundary case when the selected functions expose no documented exception.
+
+\capture[.23\textheight]{04_local_tests}{Pytest collects and passes all six tests.}
+\capture[.21\textheight]{05_test_failure}{The historical run uses addition in relative performance. The result is 14 and the expected value is 6.}
+\capture[.17\textheight]{06_tests_restored}{Restoring subtraction brings both jobs back to green in PR \#16.}
+
+Pytest's default discovery looks for test functions whose names start with \cmd{test\_}. A function named \cmd{check\_result()} does not enter the suite unless explicitly configured. Checking \cmd{pytest --collect-only -q} shows which assertions the CI actually runs.
+
+\newpage
+\parttitle{3. Protect main and calculate the next version}
+GitHub requires a PR plus the \cmd{lint} and \cmd{test} checks on current \cmd{main}. The rule applies to administrators as well.
+
+\capture[.22\textheight]{07_main_protection}{The active branch protection rule returned by the GitHub API.}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Script function & Responsibility \\
+\midrule
+\cmd{last\_tag} & Finds the latest reachable version tag or uses \cmd{v0.0.0}.\\
+\cmd{commits\_since} & Reads Conventional Commit subjects and bodies in the applicable range.\\
+\cmd{bump\_type} & Prioritizes a breaking change, then a feature, then a fix.\\
+\cmd{next\_version} & Increments the chosen part and resets the lower parts as needed.\\
+\cmd{main} & Writes the next version to the Actions output, or exits without a version.\\
+\bottomrule
+\end{tabularx}
+
+\capture[.30\textheight]{08_semver}{The tracked executable bit, three increment examples and the bot's three annotated tags.}
+
+The version job needs \cmd{fetch-depth: 0} because the last reachable tag and intervening commits may be outside a shallow checkout. Lint and tests only need the current files. Calling the same CI from Release gives the tag job a real dependency on both checks and keeps one definition of those checks.
+
+\newpage
+\parttitle{4. Follow a release run from CI to tag}
+The reusable workflow runs lint first and then tests. The release workflow calculates a version only after CI passes. The tag job runs only when the version job emits a value.
+
+\capture[.51\textheight]{09_release_graph}{The first release pipeline on main after the merge of PR \#17.}
+
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+PR & Scenario & Observed result\\
+\midrule
+\href{\repo/pull/17}{\#17} & Release workflow added & \cmd{v0.1.0}, from earlier features\\
+\href{\repo/pull/18}{\#18} & Feature & \cmd{v0.2.0}, MINOR\\
+\href{\repo/pull/19}{\#19} & Edge-case fix & \cmd{v0.2.1}, PATCH\\
+\href{\repo/pull/20}{\#20} & Documentation & Tag job skipped\\
+\href{\repo/pull/24}{\#24} & Deliberate wrong result & Required test failed, merge blocked\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\parttitle{5. Check published tags and the blocked merge}
+The Git tags point to the release, feature and fix revisions. The documentation run passed CI and skipped tagging. A separate controlled PR repeated the incorrect calculation while the checks were required. GitHub reported \cmd{BLOCKED}. The PR was then closed without a merge or tag.
+
+\capture[.38\textheight]{10_release_scenarios}{Tag objects and Actions job conclusions for feature, fix and documentation changes.}
+\capture[.30\textheight]{11_blocked_merge}{The deliberately failing PR shows a passing lint and failed required test before closure.}
+
+{\small\href{\repo/blob/main/.github/workflows/ci.yml}{CI workflow}
+\quad\href{\repo/blob/main/.github/workflows/release.yml}{Release workflow}
+\quad\href{\repo/tags}{Published tags}}
+\end{document}

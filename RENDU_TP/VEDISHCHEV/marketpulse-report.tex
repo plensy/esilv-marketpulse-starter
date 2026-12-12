@@ -1,0 +1,45 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=21mm,headheight=16pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{fancyhdr,lastpage}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{14233B}
+\definecolor{accent}{HTML}{1853A6}
+\definecolor{slate}{HTML}{40546B}
+\definecolor{rulegray}{HTML}{CDD9E5}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Daniil Vedishchev}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\repo}{https://github.com/daniilvedishchev/esilv-marketpulse-g07-Mermaids}
+\newcommand{\starter}{https://github.com/plensy/esilv-marketpulse-starter}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcounter{evidence}
+\newcommand{\capture}[3][.30\textheight]{%
+  \par\smallskip\refstepcounter{evidence}%
+  {\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{screenshots/#2.png}\par}%
+  {\small\color{slate}\textbf{Figure \theevidence.}~#3\par}\smallskip
+}
+\newcommand{\parttitle}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nopagebreak[4]}
+\newcommand{\labheader}[2]{%
+  \hypersetup{pdftitle={#1 -- #2}}%
+  \fancyhf{}%
+  \fancyhead[L]{\small\color{slate}ESILV \,|\, MarketPulse G07 -- Mermaids}%
+  \fancyhead[R]{\small\bfseries\color{accent}#1}%
+  \fancyfoot[L]{\small\color{slate}Daniil Vedishchev}%
+  \fancyfoot[R]{\small\color{slate}\thepage\,/\,\pageref*{LastPage}}%
+  \renewcommand{\headrulewidth}{0.45pt}%
+  \pagestyle{fancy}%
+  {\small\bfseries\color{accent} PYTHON, GIT AND LINUX \enspace / \enspace PRACTICAL LAB REPORT\par}%
+  \vspace{4pt}%
+  {\fontsize{26}{30}\selectfont\bfseries\color{ink}#1 -- #2\par}%
+  {\small\color{slate} Daniil Vedishchev \enspace $\cdot$ \enspace G07 -- Mermaids \enspace $\cdot$ \enspace 10 December 2026\par}%
+  \vspace{1pt}{\color{rulegray}\hrule}\vspace{4pt}%
+}

@@ -1,4 +1,4 @@
-# ESILV MarketPulse
+# ESILV MarketPulse (Improved documention + PR review)
 
 <p align="center">
   <img
@@ -475,3 +475,59 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## Team release - g07 Mermaids
+
+Final configuration:
+
+```text
+Instrument : AAPL - Apple Inc.
+Benchmark  : S&P 500
+Lookback   : 1 month
+Interval   : Daily
+Providers  : Yahoo Finance (REMOTE) + Bloomberg stage (APPROVED_SAMPLE)
+```
+
+From a clean clone, create a Python 3.12 virtual environment and install the requirements:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Run the terminal, then start Dash and open `http://127.0.0.1:8050`:
+
+```bash
+python src/main.py
+python src/dashboard.py
+```
+
+The terminal command queries Yahoo Finance and reads the local Bloomberg teaching sample.
+Dash displays the approved sample by default. To compare the exact same data in both
+interfaces and run without a Yahoo connection after installing dependencies:
+
+```bash
+python src/main.py --provider bloomberg
+python src/dashboard.py
+```
+
+The Bloomberg label shows `APPROVED_SAMPLE`. The two series use the fixed September
+2026 teaching window. Yahoo Finance needs an internet connection and a successful response.
+
+Find reports under [RENDU_TP](RENDU_TP) and Checkpoint C captures under
+[evidence/checkpoint-c](evidence/checkpoint-c).
+
+## Continuous integration
+
+Every pull request runs the CI workflow (.github/workflows/ci.yml) with two jobs.
+
+lint runs ruff check and ruff format --check.
+test runs pytest and only starts when lint is green.
+
+Every merge into main runs the Release workflow (.github/workflows/release.yml). It runs the
+same CI, then scripts/next_version.sh computes the next version from the commit messages
+since the previous tag. A breaking change takes precedence and creates a MAJOR tag. A feat
+commit creates a MINOR tag and a fix commit creates a PATCH tag. A docs-only change skips
+the tag job when no release-worthy commits are pending.
+

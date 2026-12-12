@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\input{../marketpulse-report.tex}
+\begin{document}
+\labheader{TD12}{Integration and Release}
+
+\parttitle{1. Confirm the provider and inspect the release scope}
+The terminal shows Yahoo Finance in \cmd{REMOTE} mode and the Bloomberg fixture in \cmd{APPROVED\_SAMPLE} mode. Dash uses the local fixture after dependency installation. The original integration branch was \cmd{feature/final-integration}. It was merged in \href{\repo/pull/12}{PR \#12}.
+
+\capture[.25\textheight]{01_release_scope}{Clean follow-up clone, recorded dependencies and a successful pip dependency check.}
+
+\parttitle{2. Reproduce the setup and check the README}
+The requirements were installed with the Python 3.12 virtual environment's interpreter in a fresh HTTPS clone. The tested commit was \cmd{f526c15}. The follow-up README records the install commands, both application entry points, the Yahoo network dependency, the local Bloomberg sample and the evidence paths.
+
+\capture[.25\textheight]{04_clean_run}{Team main in a fresh clone, installed dependencies, HTTP 200 from Dash and the last sample rows.}
+
+\newpage
+\parttitle{3. Validate terminal market data on integrated main}
+The terminal executed \cmd{python src/main.py} and printed provider mode, market context and returns for each source. Yahoo responded during the run, and its values depend on the date and response. The fixed Bloomberg teaching window returned AAPL $+6.48\%$, SP500 $+2.15\%$ and relative performance $+4.33$ percentage points.
+
+\capture[.56\textheight]{02_market_data}{Final terminal data from the fresh team main checkout.}
+
+\newpage
+\parttitle{4. Validate the Dash entry point}
+The same clean checkout ran \cmd{python src/dashboard.py}. The browser rendered the selected instrument, benchmark, lookback, interval, three indicators and the chart. The terminal sample and Dash both used the approved data and produced the same displayed values.
+
+\capture[.76\textheight]{03_merged_dashboard}{The existing dashboard on integrated main, captured after starting it in the new environment.}
+
+\newpage
+\parttitle{5. Record integration and attributable PR evidence}
+The merged \href{\repo/pull/12}{integration PR \#12} documents the team release. \href{\repo/pull/8}{PR \#8} is Daniil's merged contribution to the Bloomberg provider boundary and falls within TD09--TD12. No submitted peer review is recorded on either PR. The \href{\repo/pull/25}{dashboard follow-up} has green checks and is awaiting review.
+
+\capture[.17\textheight]{06_integration_handoff}{GitHub CLI shows the integration and follow-up PR states and the verified main commit.}
+\capture[.38\textheight]{05_attributable_pr}{Merged Bloomberg provider PR attributed to the Checkpoint C account.}
+
+\parttitle{6. Deliver Checkpoint C}
+The package is stored under \cmd{evidence/checkpoint-c/daniilvedishchev/}. It contains the individual README and four files specified by the lab.
+
+{\small\ttfamily
+01\_final\_market\_data.png \quad 02\_dash\_dashboard.png\\
+03\_final\_pull\_request.png \quad 04\_reproducible\_run.png\par}
+
+{\small\href{\starter/blob/main/labs/TD12_INTEGRATION_AND_RELEASE.md}{TD12 instructions}}
+\end{document}

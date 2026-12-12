@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\input{../marketpulse-report.tex}
+\begin{document}
+\labheader{TD11}{Dash Dashboard}
+
+\parttitle{1. Set up the feature branch and dependencies}
+MarketPulse compares Apple with the S\&P 500 on a daily one-month window. The dashboard shares the terminal's application result. The follow-up work uses \cmd{feature/dash-dashboard}, as specified in the lab. Dash and Plotly are listed directly alongside the existing Yahoo dependency in \cmd{requirements.txt}.
+
+\capture[.24\textheight]{01_setup}{Feature branch, Python version and the installed Dash and Plotly versions.}
+
+\parttitle{2. Start a minimal application}
+A separate minimal Dash application served the title and comparison heading on localhost. This isolated the server startup check before validating the full MarketPulse view.
+
+\capture[.12\textheight]{02_minimal_dash}{The minimal Dash page rendered in the browser.}
+
+\parttitle{3. Connect the shared snapshot}
+The presentation module calls \cmd{build\_market\_snapshot()} once. The sample provider normalizes data upstream, and \cmd{analytics.py} aligns dates and computes both returns and both base-100 series. Dash formats the values and draws the chart.
+
+\capture[.22\textheight]{03_snapshot_boundary}{The dashboard entry point, the single snapshot call and the fields returned by the snapshot.}
+
+\newpage
+\parttitle{4. Display the context, indicators and chart}
+The header shows the selected provider and access mode, instrument, benchmark, lookback and interval. The three indicators show the instrument return, benchmark return and the difference in percentage points. The graph displays both series on the same dates. A solid blue line identifies AAPL and a dashed orange line identifies SP500.
+
+\capture[.59\textheight]{04_dashboard}{The running MarketPulse dashboard using the approved Bloomberg teaching sample.}
+
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Series or comparison & Period return & First base 100 & Last base 100\\
+\midrule
+AAPL & $+6.48\%$ & 100.00 & 106.48\\
+SP500 & $+2.15\%$ & 100.00 & 102.15\\
+AAPL minus SP500 & $+4.33$ pp & &\\
+\bottomrule
+\end{tabularx}
+
+The 21 shared observations cover 1 to 30 September 2026. AAPL gained 4.33 percentage points more than the benchmark in that teaching window.
+
+\newpage
+\parttitle{5. Verify the terminal and browser against the same sample}
+The standard application commands are \cmd{python src/main.py} and \cmd{python src/dashboard.py}. To use the dashboard's input in the terminal, the follow-up adds \cmd{python src/main.py -\kern0pt-provider bloomberg}. The HTTP layout and terminal output agreed on all three values. Both traces start at 100 and use the exact same 21 dates. The browser check also verified that both traces rendered.
+
+\capture[.26\textheight]{05_parity}{Live Dash HTTP response, terminal parity and base-100 endpoints.}
+
+\parttitle{6. Submit the follow-up through GitHub}
+The original dashboard entered team \cmd{main} through \href{\repo/pull/11}{PR \#11}. The follow-up was submitted through \href{\repo/pull/25}{PR \#25}. Ruff and pytest passed on that PR. A teammate review of the follow-up is pending.
+
+\capture[.46\textheight]{06_pull_request}{Dashboard follow-up on the branch named in the lab.}
+
+{\small\href{\starter/blob/main/labs/TD11_DASH_DASHBOARD.md}{TD11 instructions}
+\quad\href{\starter/blob/main/labs/12_MARKETPULSE_APPLICATION_SNAPSHOT_CONTRACT.md}{Snapshot contract}}
+\end{document}
